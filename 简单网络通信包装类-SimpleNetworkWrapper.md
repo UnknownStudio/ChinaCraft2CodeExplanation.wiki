@@ -1,4 +1,4 @@
-在实际开发过程中，我们常常需要用到网络通信。用到网络通信的地方有很多，例如按下按键释放技能，同步玩家属性，监听图形界面按钮按下等。
+在实际开发过程中，我们常常需要用到网络通信。用到网络通信的地方有很多，例如按下按键释放技能，同步玩家属性，监听图形界面按钮按下，让客户端播放特效等等。那么怎么样进行网络通信呢？
 
 ## 简单网络通信包装类 SimpleNetworkWrapper
 
@@ -47,7 +47,7 @@ public class RedPacketMessage implements IMessage {
     public void toBytes(ByteBuf buf) {} //将信息转换为字节码
 }
 ```
-例如：
+可以看到，`fromBytes`和`toBytes`方法都有一个`ByteBuf`类型的参数，`ByteBuf`类中提供了很多read和write方法，那么我们该如何使用呢？举个例子：
 ```java
 public class RedPacketMessage implements IMessage {
 
@@ -124,5 +124,28 @@ network.registerMessage(handler,message,id,side);
 例如：
 ```java
 ChinaCraft.getNetwork().sendToServer(new RedPacketMessage());
+```
+
+## ByteBufUtils优化的字符串处理
+```java
+public class RedPacketMessage implements IMessage {
+
+    private String sender;
+
+    public RedPacketMessage() {}
+
+    public RedPacketMessage(String sender) {
+        this.sender = sender;
+    }
+
+    @Override
+    public void fromBytes(ByteBuf buf) {
+        sender = ByteBufUtils.readUTF8String(buf);
+    }
+
+    @Override
+    public void toBytes(ByteBuf buf) {
+        ByteBufUtils.writeUTF8String(buf,sender);
+    }
 ```
 本篇教程到这就结束了，感谢您的阅读。

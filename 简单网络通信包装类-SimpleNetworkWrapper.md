@@ -74,7 +74,7 @@ public class RedPacketMessage implements IMessage {
             buf.writeChar(c); 
     }
 ```
-> 提示：可以看到`ByteBuf`类有些不方便使用，所以可以使用MC实现的`ByteBufUtils`和`PacketBuffer`类。
+> 提示：可以看到`ByteBuf`类有些不方便使用，所以可以使用MC实现的`PacketBuffer`类和Forge提供的`ByteBufUtils`类。
 
 接下来，我们需要为这个消息编写一个处理类，来处理收到的消息，消息处理类需要实现`IMessageHandler`接口，并且需要实现`onMessage`方法。此外，该接口还是一个泛型接口，拥有两个泛型形参`REQ extends IMessage`和`REPLY extends IMessage`，其中REQ表示收到的消息类，REPLY表示回复的消息类。
 ```java

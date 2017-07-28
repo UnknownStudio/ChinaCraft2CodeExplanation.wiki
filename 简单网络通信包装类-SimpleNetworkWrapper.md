@@ -41,10 +41,10 @@ public class RedPacketMessage implements IMessage {
     public RedPacketMessage() {} //必须要有一个无参构造方法
 
     @Override
-    public void fromBytes(ByteBuf buf) {} //将字节码转换为信息
+    public void fromBytes(ByteBuf buf) {} //将字节流转换为信息
 
     @Override
-    public void toBytes(ByteBuf buf) {} //将信息转换为字节码
+    public void toBytes(ByteBuf buf) {} //将信息转换为字节流
 }
 ```
 可以看到，`fromBytes`和`toBytes`方法都有一个`ByteBuf`类型的参数，`ByteBuf`类中提供了很多read和write方法，那么我们该如何使用呢？举个例子：
